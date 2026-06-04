@@ -1,0 +1,6 @@
+{
+  "name": "Festival Lineup & Ticket Portal",
+  "description": "An interactive digital portal for a premium music festival, featuring the live artist lineup by day and stage, and a responsive ticket purchase system with instant ticket generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
