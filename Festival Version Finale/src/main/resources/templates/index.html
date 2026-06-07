@@ -3,109 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <title>Festival - Accueil</title>
-    <style>
-        body { font-family: sans-serif; margin: 0; padding: 20px; background: #f4f4f4; }
-        .container { background: white; padding: 20px; border-radius: 8px; max-width: 1200px; margin: 0 auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .admin-zone { background: #ffeaa7; padding: 15px; border-left: 5px solid #fdcb6e; margin-bottom: 20px; border-radius: 4px; }
-        .btn { padding: 10px 15px; border: none; background: #e74c3c; color: white; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
-        
-        /* STYLE DU POP-UP BLOQUANT (MODAL) */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0, 0, 0, 0.85); z-index: 9999;
-            display: flex; justify-content: center; align-items: center;
-        }
-        .modal-content {
-            background: white; padding: 30px; border-radius: 8px; width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            /* 🟢 CORRECTION ICI : Limite la hauteur et active le scroll si besoin */
-            max-height: 85vh; 
-            overflow-y: auto;
-        }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-        .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .toggle-link { color: #3498db; cursor: pointer; text-decoration: underline; display: block; margin-top: 10px; text-align: center; }
-        .hidden { display: none; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div th:if="${session.role != null}" th:replace="~{fragments/navbar :: header}"></div>
 
-    <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h2 th:text="${session.role != null} ? '🎸 Programmation du Festival (Mode ' + session.role + ')' : '🎸 Programmation du Festival'">Programmation</h2>
-            <a th:if="${session.role != null}" href="/logout" class="btn">Se déconnecter</a>
-        </div>
-
-        <div class="admin-zone" th:if="${session.role == 'ADMIN'}">
-            <h3>🛠️ Panneau d'administration</h3>
-            <p>Vous avez les droits pour modifier les setlists et gérer les scènes.</p>
-            
-            <h4 style="margin-bottom: 10px; color: #2c3e50;">➕ Planifier un nouveau concert</h4>
-            <form action="/concert/add" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap; background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                <div style="flex: 1; min-width: 180px;">
-                    <input type="text" name="nomScene" placeholder="Nom de scène de l'artiste" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                </div>
-                <div style="width: 120px;">
-                    <input type="number" name="idScene" placeholder="N° Scène" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                </div>
-                <div style="width: 120px;">
-                    <input type="text" name="horaire" placeholder="Ex: 20:30" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                </div>
-                <button type="submit" class="btn" style="background: #2ecc71; font-weight: bold;">Ajouter le concert</button>
-            </form>
-        </div>
-
-        <h2>🎸 Programmation du Festival</h2>
-        <p>Voici la liste des concerts programmés :</p>
-
-        <table border="1" style="width:100%; text-align:left; border-collapse: collapse; margin-top: 15px; background: white;">
-            <thead style="background: #2c3e50; color: white;">
-                <tr>
-                    <th style="padding: 10px;">Artiste</th>
-                    <th style="padding: 10px;">ID Scène</th>
-                    <th style="padding: 10px;">Horaire</th>
-                    <th th:if="${session.role == 'ADMIN'}" style="padding: 10px;">Actions &amp; Setlist</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="c : ${concerts}" style="border-bottom: 1px solid #ddd;">
-                    <td style="padding: 10px; font-weight: bold;" th:text="${c.id_artiste}">Artiste</td>
-                    <td style="padding: 10px;" th:text="${c.id_scene}">ID Scène</td>
-                    <td style="padding: 10px; color: #e74c3c; font-weight: bold;" th:text="${c.horaire}">00:00</td>
-                    
-                    <td th:if="${session.role == 'ADMIN'}" style="padding: 10px;">
-                        <div style="display: flex; gap: 15px; align-items: center;">
-                            <form th:action="@{/concert/delete}" method="POST" style="margin: 0;">
-                                <input type="hidden" name="nomScene" th:value="${c.id_artiste}"/>
-                                <input type="hidden" name="idScene" th:value="${c.id_scene}"/>
-                                <input type="hidden" name="horaire" th:value="${c.horaire}"/>
-                                <button type="submit" class="btn" style="background: #e74c3c; padding: 5px 10px; font-size: 13px;">Supprimer</button>
-                            </form>
-
-                            <form th:action="@{/setlist/add}" method="POST" style="margin: 0; display: flex; gap: 5px;">
-                                <input type="hidden" name="nomScene" th:value="${c.id_artiste}"/>
-                                <input type="text" name="titre" placeholder="Titre musique" required style="padding: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px;"/>
-                                <button type="submit" class="btn" style="background: #2ecc71; padding: 5px 12px; font-weight: bold; font-size: 13px;">+</button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(concerts)}">
-                    <td th:colspan="${session.role == 'ADMIN'} ? 4 : 3" style="text-align: center; padding: 15px; color: #7f8c8d;">Aucun concert programmé pour le moment.</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="page-header" style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
+        <h1 class="main-title" th:text="${session.role != null} ? 'BASE (Mode ' + session.role + ')' : 'BASE'">BASE FESTIVAL</h1>
+        <a th:if="${session.role != null}" href="/logout" class="btn btn-logout">Se déconnecter</a>
     </div>
 
+    <div class="container">
+
+
+        
+
+
+    <section class="content-main">
+            <h2 class="section-title">Programmation</h2>
+
+        <div class="concert-slider">
+            
+            <div class="artist-card">
+                <div class="card-bg-image" style="background-image: url('fhdhsth')></div>
+                
+                <div class="card-overlay">
+                    <div class="card-text-container">
+                        <h3 class="artist-name">THE ROCK ANCHORS</h3>
+                        <div class="artist-meta">
+                            <span class="artist-scene">Scène Main Stage</span>
+                            <span class="artist-time">21:00</span>
+                        </div>
+                    </div>
+                    <div class="temporary-setlist-zone" th:if="${session.role == 'ADMIN'}">
+                        <div class="form-setlist">
+                            <input type="text" placeholder="Titre musique" class="input-field input-small-text"/>
+                            <button class="btn btn-add-mini">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-actions-top" th:if="${session.role == 'ADMIN'}">
+                    <button class="btn-icon-delete">🗑️</button>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=600&auto=format&fit=crop');"></div>
+                
+                <div class="card-overlay">
+                    <div class="card-text-container">
+                        <h3 class="artist-name">DJ NEON PULSE</h3>
+                        <div class="artist-meta">
+                            <span class="artist-scene">Scène Clubbing</span>
+                            <span class="artist-time">23:30</span>
+                        </div>
+                    </div>
+                    <div class="temporary-setlist-zone" th:if="${session.role == 'ADMIN'}">
+                        <div class="form-setlist">
+                            <input type="text" placeholder="Titre musique" class="input-field input-small-text"/>
+                            <button class="btn btn-add-mini">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-actions-top" th:if="${session.role == 'ADMIN'}">
+                    <button class="btn-icon-delete">🗑️</button>
+                </div>
+            </div>
+
+            <div class="artist-card" th:each="c : ${concerts}">
+                <div class="card-bg-image" style="background-image: url('https://via.placeholder.com/400x400?text=Artiste');"></div>
+                
+                <div class="card-overlay">
+                    <div class="card-text-container">
+                        <h3 class="artist-name" th:text="${#strings.toUpperCase(c.id_artiste)}">NOM ARTISTE</h3>
+                        <div class="artist-meta">
+                            <span class="artist-scene" th:text="'Scène ' + ${c.id_scene}">Scène 1</span>
+                            <span class="artist-time" th:text="${c.horaire}">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="temporary-setlist-zone" th:if="${session.role == 'ADMIN'}">
+                        <form th:action="@{/setlist/add}" method="POST" class="form-setlist">
+                            <input type="hidden" name="nomScene" th:value="${c.id_artiste}"/>
+                            <input type="text" name="titre" placeholder="Titre musique" required class="input-field input-small-text"/>
+                            <button type="submit" class="btn btn-add-mini">+</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="admin-actions-top" th:if="${session.role == 'ADMIN'}">
+                    <form th:action="@{/concert/delete}" method="POST" class="form-reset">
+                        <input type="hidden" name="nomScene" th:value="${c.id_artiste}"/>
+                        <input type="hidden" name="idScene" th:value="${c.id_scene}"/>
+                        <input type="hidden" name="horaire" th:value="${c.horaire}"/>
+                        <button type="submit" class="btn-icon-delete" title="Supprimer ce concert">🗑️</button>
+                    </form>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(concerts)}" class="cell-empty" style="display:none;">
+                Aucun concert programmé pour le moment.
+            </div>
+
+
+            <div class="slider-spacer" th:if="${session.role == 'ADMIN'}"></div>
+
+            <aside class="content-sidebar" th:if="${session.role == 'ADMIN'}">
+            <div class="admin-zone" th:if="${session.role == 'ADMIN'}">
+                <div class="admin-title">Panneau d'administration</div>
+                <p class="admin-text">Vous avez les droits pour modifier les setlists et gérer les scènes.</p>
+                
+                <div class="admin-subtitle"> + Planifier un nouveau concert</div>
+                <form action="/concert/add" method="POST" class="form-inline">
+                    <div class="form-input-container form-input-wide">
+                        <input type="text" name="nomScene" placeholder="Nom de scène de l'artiste" required class="input-field">
+                    </div>
+                    <div class="form-input-container form-input-small">
+                        <input type="number" name="idScene" placeholder="N° Scène" required class="input-field">
+                    </div>
+                    <div class="form-input-container form-input-small">
+                        <input type="text" name="horaire" placeholder="Ex: 20:30" required class="input-field">
+                    </div>
+                    <button type="submit" class="btn btn-add">Ajouter le concert</button>
+                </form>
+            </div>
+        </aside>
+            
+        </div>    
+    </section>
+
+        
+    </div>
+    <!--
     <div class="modal-overlay" th:if="${session.role == null}">
         <div class="modal-content">
             
             <div id="loginForm">
-                <h2 style="margin-top: 0; color: #2c3e50;">Connexion</h2>
+                <div class="modal-title login-title">Connexion</div>
     
-                <div th:if="${param.error}" style="color: #d63031; background: #fab1a0; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-weight: bold; text-align: center;">
+                <div th:if="${param.error}" class="error-box">
                     <span th:if="${param.error[0] == 'wrong_credentials'}">❌ Échec de la connexion. Identifiants incorrects.</span>
                     <span th:if="${param.error[0] == 'registration_failed'}">❌ Échec de l'inscription. Vérifie la console Java (Contrainte SQL).</span>
                 </div>
@@ -113,31 +150,31 @@
                 <form action="/login" method="POST">
                     <div class="form-group">
                         <label>E-mail :</label>
-                        <input type="email" name="mail" placeholder="exemple@mail.com" required>
+                        <input type="email" name="mail" placeholder="exemple@mail.com" required class="input-field">
                     </div>
                     <div class="form-group">
                         <label>Mot de passe :</label>
-                        <input type="password" name="mot_de_passe" required>
+                        <input type="password" name="mot_de_passe" required class="input-field">
                     </div>
-                    <button type="submit" class="btn" style="width: 100%; background: #2c3e50;">Se connecter</button>
+                    <button type="submit" class="btn btn-submit-login">Se connecter</button>
                 </form>
                 <span class="toggle-link" onclick="toggleForms()">Pas encore de compte ? S'inscrire</span>
             </div>
 
             <div id="registerForm" class="hidden">
-                <h2 style="margin-top: 0; color: #2e7d32;">Créer un compte</h2>
+                <div class="modal-title register-title">Créer un compte</div>
                 <form action="/register" method="POST">
-                    <div class="form-group"><label>Nom :</label><input type="text" name="nom" required></div>
-                    <div class="form-group"><label>Prénom :</label><input type="text" name="prenom" required></div>
-                    <div class="form-group"><label>E-mail :</label><input type="email" name="mail" required></div>
-                    <div class="form-group"><label>Mot de passe :</label><input type="password" name="mot_de_passe" required></div>
-                    <div class="form-group"><label>Date de Naissance :</label><input type="date" name="date_naissance"></div>
-                    <div class="form-group"><label>Téléphone :</label><input type="text" name="numero_tel"></div>
-                    <div class="form-group"><label>Adresse :</label><input type="text" name="adresse"></div>
+                    <div class="form-group"><label>Nom :</label><input type="text" name="nom" required class="input-field"></div>
+                    <div class="form-group"><label>Prénom :</label><input type="text" name="prenom" required class="input-field"></div>
+                    <div class="form-group"><label>E-mail :</label><input type="email" name="mail" required class="input-field"></div>
+                    <div class="form-group"><label>Mot de passe :</label><input type="password" name="mot_de_passe" required class="input-field"></div>
+                    <div class="form-group"><label>Date de Naissance :</label><input type="date" name="date_naissance" class="input-field"></div>
+                    <div class="form-group"><label>Téléphone :</label><input type="text" name="numero_tel" class="input-field"></div>
+                    <div class="form-group"><label>Adresse :</label><input type="text" name="adresse" class="input-field"></div>
                     
                     <div class="form-group">
                         <label for="typeCompte">Je m'inscris en tant que :</label>
-                        <select name="typeCompte" id="typeCompte" onchange="gererChampArtiste()" required>
+                        <select name="typeCompte" id="typeCompte" onchange="gererChampArtiste()" required class="input-field">
                             <option value="CLIENT">Festivalier (Client)</option>
                             <option value="ARTISTE">Artiste / Équipe (Admin)</option>
                         </select>
@@ -146,20 +183,19 @@
                     <div id="champArtiste" class="form-group hidden">
                         <div class="form-group">
                             <label for="nom_de_scene">Nom de scène :</label>
-                            <input type="text" name="nom_de_scene" id="nom_de_scene">
+                            <input type="text" name="nom_de_scene" id="nom_de_scene" class="input-field">
                         </div>
-                        
                         <div class="form-group">
                             <label for="insta">Compte Instagram :</label>
-                            <input type="text" name="insta" id="insta" placeholder="@mon_insta">
+                            <input type="text" name="insta" id="insta" placeholder="@mon_insta" class="input-field">
                         </div>
                     </div>
                     
-                    <button type="submit" class="btn" style="width: 100%; background: #2e7d32;">Créer mon compte</button>
+                    <button type="submit" class="btn btn-submit-register">Créer mon compte</button>
                 </form>
                 <span class="toggle-link" onclick="toggleForms()">Déjà inscrit ? Se connecter</span>
             </div>
-
+        -->
         </div>
     </div>
 

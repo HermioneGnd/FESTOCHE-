@@ -1,0 +1,611 @@
+/* a placer dans le dossier src/main/resources/static/ */ 
+
+/* ==========================================
+   STYLE GÉNÉRAL & MISE EN PAGE
+   ========================================== */
+body { 
+    font-family: sans-serif;
+    margin: 0; 
+    padding: 20px; 
+    background: #f4f4f4; 
+}
+
+.container { 
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+
+.page-header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* ==========================================
+   TYPOGRAPHIES ET TITRES
+   ========================================== */
+.main-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 20px 0;
+    margin-top: 30px;
+}
+
+.section-desc {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.admin-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.admin-subtitle {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px; 
+    color: #2c3e50;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.login-title { color: #2c3e50; }
+.register-title { color: #2e7d32; }
+
+/* ==========================================
+   BARRE DE STATUT & INFOS
+   ========================================== */
+.status-box {
+    background: #e0f7fa; 
+    padding: 15px;
+    border-left: 5px solid #00acc1;
+    margin-bottom: 25px; 
+    border-radius: 4px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.badge { 
+    background: #00acc1; 
+    color: white; 
+    padding: 5px 10px; 
+    border-radius: 20px; 
+    font-weight: bold; 
+    font-size: 14px; 
+}
+
+.mail {
+    margin: 0; 
+    font-size: 16px;
+}
+
+.annonce {
+    margin: 5px 0 0 0; 
+    color: #555;
+}
+
+/* ==========================================
+   ZONE PANNEAU D'ADMINISTRATION
+   ========================================== */
+
+.admin-text {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* ==========================================
+   FORMULAIRES & INPUTS
+   ========================================== */
+.form-inline {
+    display: flex; 
+    gap: 10px; 
+    flex-wrap: wrap; 
+    background: white; 
+    padding: 15px; 
+    border-radius: 6px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-group input, 
+.form-group select,
+.input-field { 
+    width: 100%; 
+    padding: 8px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    box-sizing: border-box; 
+}
+
+.form-input-container {
+    box-sizing: border-box;
+}
+
+.form-input-wide { flex: 1; min-width: 180px; }
+.form-input-small { width: 120px; }
+
+.input-small-text {
+    padding: 5px;
+    font-size: 13px;
+}
+
+.form-reset { margin: 0; }
+
+.form-setlist {
+    margin: 0; 
+    display: flex; 
+    gap: 5px;
+}
+
+/* ==========================================
+   GRILLE ET CARTES DES BILLETS
+   ========================================== */
+.ticket-grid { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin-top: 20px; 
+}
+        
+.ticket-card { 
+    background: #fff; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 8px; 
+    padding: 20px; 
+    width: 280px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    text-align: center; 
+    transition: transform 0.2s; 
+}
+        
+.ticket-card:hover { 
+    transform: translateY(-5px); 
+}
+
+.ticket-title {
+    color: #2c3e50; 
+    margin-top: 0;
+}
+
+.ticket-separator {
+    border: 0; 
+    border-top: 1px solid #eee;
+}        
+
+.ticket-price { 
+    font-size: 32px; 
+    font-weight: bold; 
+    color: #2c3e50; 
+    margin: 15px 0; 
+}
+
+.ticket-desc {
+    color: #7f8c8d; 
+    font-size: 14px;
+}        
+
+/* ==========================================
+   TABLEAU DE PROGRAMMATION
+   ========================================== */
+.programmation-table {
+    width: 100%; 
+    text-align: left; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.programmation-table thead {
+    background: #2c3e50; 
+    color: white;
+}
+
+.programmation-table th, 
+.programmation-table td {
+    padding: 10px;
+}
+
+.programmation-table tr {
+    border-bottom: 1px solid #ddd;
+}
+
+.cell-artist {
+    font-weight: bold;
+}
+
+.cell-time {
+    color: #e74c3c; 
+    font-weight: bold;
+}
+
+.cell-empty {
+    text-align: center; 
+    padding: 15px; 
+    color: #7f8c8d;
+}
+
+.action-container {
+    display: flex; 
+    gap: 15px; 
+    align-items: center;
+}
+
+/* ==========================================
+   BOUTONS
+   ========================================== */
+.btn { 
+    padding: 10px 15px; 
+    border: 1px solid #000000; 
+    background: #000000; 
+    color: white; 
+    border-radius: 0px !important; /* Angles droits */
+    cursor: pointer; 
+    text-decoration: none; 
+    display: inline-block; 
+    font-weight: bold; 
+    text-align: center;
+    box-sizing: border-box;
+    width: 100%;
+    text-transform: uppercase;
+    box-shadow: none !important; /* Pas d'ombre */
+    transition: background 0.2s, color 0.2s;
+}
+.btn:hover {
+    background: #ffffff;
+    color: #000000;
+}
+        
+.btn-nav { background: #000000; width: auto; margin-bottom: 20px; }
+.btn-logout { background: #000000; width: auto; }
+
+.btn-delete {
+    background: #000000;
+}
+
+.btn-delete,
+.btn-add-mini {
+    padding: 5px 12px; 
+    font-size: 13px;
+    width: auto;
+}
+
+.btn-submit-login { background: #000000; }
+.btn-submit-register { background: #000000; }
+
+/* ==========================================
+   MODALES (CONNEXION & INSCRIPTION)
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 400px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    max-height: 85vh;
+    overflow-y: auto; 
+}
+
+.error-box {
+    color: #d63031; 
+    background: #fab1a0; 
+    padding: 10px; 
+    border-radius: 4px; 
+    margin-bottom: 15px; 
+    font-weight: bold; 
+    text-align: center;
+}
+
+.toggle-link {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: #3498db;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+/* ==========================================
+   BOUTIQUE & PANIER MODAL
+   ========================================== */
+.shop-main-title {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1.5rem; 
+    color: #2c3e50;
+}
+
+.shop-subtitle {
+    text-align: center;
+    color: #6c757d; 
+    margin-bottom: 3rem; 
+    font-size: 16px;
+}
+
+.product-card {
+    border: none !important;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); 
+    overflow: hidden;
+}
+
+.product-img {
+    height: 200px;
+    object-fit: cover;
+    background-color: #f8f9fa;
+}
+
+.product-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.product-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0d6efd; 
+    margin-bottom: 1rem;
+}
+
+.product-btn {
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.id-modal-label {
+    margin-bottom: 0 !important;
+}
+
+.cart-item-img {
+    width: 60px; 
+    height: 60px; 
+    object-fit: cover; 
+    margin-right: 15px;
+}
+
+.cart-item-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 0.25rem;
+}
+
+.cart-btn-close {
+    width: auto !important;
+}
+
+/* ==========================================
+   CLASSES UTILITAIRES
+   ========================================== */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   FLUX DE CARTES ARTISTES (PROGRAMMATION)
+   ========================================== */
+
+/* Titre de section */
+.section-title {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Conteneur de défilement vertical (Scroll Snap) */
+.concert-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-height: 850px; /* Ajuste la hauteur selon tes besoins */
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory; /* Force l'arrêt carte par carte */
+    padding-right: 10px;
+}
+
+/* La carte carrée */
+/* La carte carrée (Garde son arrondi comme demandé) */
+.artist-card {
+    position: relative;
+    width: 100%;
+    max-width: 800px; 
+    aspect-ratio: 1 / 1; 
+    margin: 0 auto;
+    border-radius: 12px; /* Reste arrondi */
+    overflow: hidden;
+    scroll-snap-align: start; 
+    box-shadow: none !important; /* Suppression de l'ombre */
+}
+
+/* Image de fond qui remplit la carte */
+.card-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+/* Overlay sombre pour rendre le texte lisible sur l'image */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0.2) 100%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Alignements des textes à gauche */
+.card-text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    text-align: left;
+    color: white;
+}
+
+.artist-name {
+    font-size: 36px;
+    font-weight: 900;
+    margin: 0 0 8px 0;
+    letter-spacing: 1px;
+}
+
+.artist-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+.artist-time {
+    color: #ffffff; /* Aligné sur le blanc pour l'esthétique épurée */
+    text-decoration: underline;
+}
+
+/* Bouton Poubelle en haut à droite (Picto noir s'adaptant au fond) */
+.admin-actions-top {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 3;
+}
+
+.btn-icon-delete {
+    background: transparent !important;
+    border: none !important;
+    color: #000000 !important;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    line-height: 1;
+    padding: 0 !important;
+    /* Petit halo blanc très léger derrière le picto noir pour assurer sa visibilité sur fond sombre */
+    filter: drop-shadow(0px 0px 2px rgba(255,255,255,0.9));
+}
+
+.btn-icon-delete:hover {
+    transform: scale(1.2);
+    color: #e74c3c !important; /* Alerte rouge uniquement au survol */
+}
+
+/* Zone temporaire pour la setlist */
+.temporary-setlist-zone {
+    margin-top: 15px;
+    width: 100%;
+}
+.temporary-setlist-zone .form-setlist {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px;
+    border-radius: 0px !important; /* Angles droits */
+}
+
+/* Le bouton "+" miniature de la setlist */
+.btn-add-mini {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 0px !important;
+    cursor: pointer;
+}
+.btn-add-mini:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* ==========================================
+   AJOUTS FINAUX : GLOBAL ANGLES DROITS & ESPACEMENT
+   ========================================== */
+
+/* Annulation globale des arrondis et ombres sur les structures et inputs */
+.container,
+.form-inline,
+.form-group input,
+.form-group select,
+.input-field {
+    border-radius: 0px !important;
+    box-shadow: none !important;
+}
+
+/* Forcer les bordures des champs en noir net */
+.input-field, .form-group input, .form-group select {
+    border: 1px solid #000000 !important;
+}
+
+/* L'espace de respiration entre le dernier concert et l'admin zone */
+.slider-spacer {
+    height: 80px; 
+    flex-shrink: 0; 
+}
+
+
+.navbar {
+            background-color: #2c3e50;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+.navbar a {
+            float: left;
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+.navbar a:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
