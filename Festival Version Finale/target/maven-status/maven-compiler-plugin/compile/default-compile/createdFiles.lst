@@ -1,0 +1,16 @@
+models\SystemeSon.class
+db\DatabaseConnection.class
+app\Main.class
+dao\ArtisteDAO.class
+models\Client.class
+models\Concert.class
+models\Billet.class
+models\Artiste.class
+models\SetList.class
+models\TableMusique.class
+controller\FestivalController.class
+dao\ClientDAO.class
+models\ItemMerch.class
+models\Scene.class
+models\Sponsor.class
+models\ChefOp.class
