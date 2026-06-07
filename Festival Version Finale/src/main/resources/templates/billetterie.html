@@ -30,9 +30,14 @@
                 <p style="margin: 0; font-size: 16px;">Connecté en tant que : <strong th:text="${session.mail}">client@mail.com</strong></p>
                 <p style="margin: 5px 0 0 0; color: #555;">Statut actuel de votre réservation :</p>
             </div>
-            <span class="badge" th:style="${session.statut_billet == null} ? 'background: #e74c3c;' : 'background: #2ecc71;'"
-                  th:text="${session.statut_billet != null} ? ${session.statut_billet} : 'Aucun billet réservé'">
-                Aucun billet
+            <span class="badge" th:style="${session.user.statut_billet == 'Yes' or session.user.statut_billet == 'ONE'} ? 'background: #2ecc71;' : 'background: #e74c3c;'">
+                <span th:if="${session.user.statut_billet == 'Yes' or session.user.statut_billet == 'ONE'}" 
+                    th:text="${session.type_billet_reserve != null} ? 'Billet ' + ${session.type_billet_reserve} + ' réservé' : 'Billet réservé'">
+                    Billet réservé
+                </span>
+                <span th:if="${session.user.statut_billet != 'Yes' and session.user.statut_billet != 'ONE'}">
+                    Aucun billet réservé
+                </span>
             </span>
         </div>
 
@@ -43,11 +48,21 @@
                 <h3 style="color: #2c3e50; margin-top: 0;" th:text="${b.type_billet}">Pass 1 Jour</h3>
                 <hr style="border: 0; border-top: 1px solid #eee;">
                 <div class="ticket-price"><span th:text="${b.prix}">0</span>€</div>
-                <p style="color: #7f8c8d; font-size: 14px;">Accès aux scènes &amp; animations incluses.</p>
+                <p style="color: #7f8c8d; font-size: 14px;" th:text="${b.description_billet}">Accès aux scènes &amp; animations incluses.</p>
                 
-                <form action="/billetterie/acheter" method="POST">
+                <form th:action="@{/billetterie/reserver}" method="POST">
+
+                    <input type="hidden" name="idBillet" th:value="${b.id_billet}" />
+
+                    <input type="hidden" name="dateBillet" th:value="${b.date_billet}" />
+                    
+                    <input type="hidden" name="prix" th:value="${b.prix}" />
+                    
+                    <input type="hidden" name="description" th:value="${b.description_billet}" />
+                    
                     <input type="hidden" name="typeBillet" th:value="${b.type_billet}" />
-                    <button type="submit" class="btn">Réserver ce pass</button>
+
+                    <button type="submit" class="btn btn-primary">Réserver ce Pass</button>
                 </form>
             </div>
         </div>
